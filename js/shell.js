@@ -14,20 +14,6 @@
       running = null;
     }
 
-    function showStart() {
-      stop();
-      root.innerHTML =
-        '<p class="kicker">เกมด้าน ' + game.pillar + ' · ' + group.label + '</p>' +
-        '<h1 class="title">' + game.title + '</h1>' +
-        '<p class="blurb">' + game.blurb + '</p>' +
-        '<div class="actions"><button class="btn" id="go">เริ่มเล่น</button>' +
-        (guide() ? '<button class="btn btn-ghost" id="how">วิธีเล่น</button>' : '') +
-        '</div>';
-      root.querySelector('#go').onclick = play;
-      var how = root.querySelector('#how');
-      if (how) how.onclick = showHowTo;
-    }
-
     function guide() {
       return M.GUIDES && M.GUIDES[game.id];
     }
@@ -38,28 +24,34 @@
       });
     }
 
-    function showHowTo() {
+    /* คู่มือที่แสดงให้ผู้เล่นเห็นเลยในหน้าเริ่มเกม (ค่าเวลาตามช่วงวัยที่เลือก) */
+    function guideHtml() {
       var g = guide();
+      if (!g) return '';
       var params = M.DIFFICULTY[game.id][group.id];
-      var h = { steps: g.steps.map(function (st) { return { title: st.title, text: fill(st.text, params) }; }), tip: g.tip };
       var items = '';
-      h.steps.forEach(function (st) {
-        items += '<li><b>' + st.title + '</b><span>' + st.text + '</span></li>';
+      g.steps.forEach(function (st) {
+        items += '<li><b>' + st.title + '</b><span>' + fill(st.text, params) + '</span></li>';
       });
+      return '<h2 class="howto-title">วิธีเล่น</h2><ol class="howto">' + items + '</ol>' +
+        (g.tip ? '<p class="tip">' + g.tip + '</p>' : '');
+    }
+
+    function showStart() {
+      stop();
       root.innerHTML =
-        '<h1 class="title">วิธีเล่น ' + game.title + '</h1>' +
-        '<ol class="howto">' + items + '</ol>' +
-        (h.tip ? '<p class="tip">' + h.tip + '</p>' : '') +
-        '<div class="actions"><button class="btn" id="go">เริ่มเล่น</button>' +
-        '<button class="btn btn-ghost" id="back">กลับ</button></div>';
+        '<p class="kicker">เกมด้าน ' + game.pillar + ' · ' + group.label + '</p>' +
+        '<h1 class="title">' + game.title + '</h1>' +
+        guideHtml() +
+        '<button class="btn" id="go">เริ่มเล่น</button>';
       root.querySelector('#go').onclick = play;
-      root.querySelector('#back').onclick = showStart;
     }
 
     function play() {
       var params = M.DIFFICULTY[game.id][group.id];
       root.innerHTML =
         '<div class="hud"><span id="hud-round"></span><span id="hud-score">คะแนน 0</span></div>' +
+        (guide() && guide().hint ? '<p class="hint">' + guide().hint + '</p>' : '') +
         '<div class="stage" id="stage"></div>';
       var stage = root.querySelector('#stage');
       startedAt = Date.now();
@@ -70,6 +62,13 @@
         },
         finish: finish
       });
+    }
+
+    function extraHtml(res) {
+      if (!res.extra || !res.extra.length) return '';
+      var li = '';
+      res.extra.forEach(function (t) { li += '<li>' + t + '</li>'; });
+      return '<ul class="extra">' + li + '</ul>';
     }
 
     function finish(res) {
@@ -85,9 +84,13 @@
         '<p class="kicker">จบเกม</p>' +
         '<div class="score-big">' + res.score + ' <small>/ ' + res.maxScore + '</small></div>' +
         '<div class="stars" role="img" aria-label="ได้ ' + stars + ' ดาวจาก 3">' + starHtml + '</div>' +
+        extraHtml(res) +
         '<p class="save-note" id="note">กำลังบันทึกคะแนน…</p>' +
-        '<div class="actions"><button class="btn" id="again">เล่นอีกครั้ง</button></div>';
+        '<div class="actions"><button class="btn" id="again">เล่นอีกครั้ง</button>' +
+        (M.goHome ? '<button class="btn btn-ghost" id="gohome">หน้าแรก</button>' : '') + '</div>';
       root.querySelector('#again').onclick = showStart;
+      var gh = root.querySelector('#gohome');
+      if (gh) gh.onclick = M.goHome;
 
       var note = root.querySelector('#note');
       M.saveScore({
