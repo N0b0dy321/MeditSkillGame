@@ -61,7 +61,7 @@ MeditGames.CATALOG = [
     icon: '<rect x="8" y="21" width="32" height="19" rx="3"/><path d="M8 21l6-9h20l6 9"/>' },
   { id: 'fish',      name: 'Focus Fish',       th: 'มองตามปลาตัวจริง',  pillar: 'EF',
     icon: '<ellipse cx="21" cy="24" rx="14" ry="9"/><path d="M35 24l9-9v18z"/><circle cx="14" cy="22" r="1.6" fill="currentColor"/>' },
-  { id: 'pattern',   name: 'Pattern Next',     th: 'หาภาพถัดไป',        pillar: 'IQ',
+  { id: 'pattern',   page: 'games/pattern.html',   name: 'Pattern Next',     th: 'หาภาพถัดไป',        pillar: 'IQ',
     icon: '<rect x="3" y="17" width="12" height="12"/><path d="M19 29l6-12 6 12z"/><circle cx="40" cy="23" r="6"/>' },
   { id: 'robot',     name: 'Code a Robot',     th: 'เขียนโค้ดสั้นๆ',    pillar: 'Creative',
     icon: '<rect x="10" y="15" width="28" height="22" rx="4"/><circle cx="19" cy="26" r="3"/><circle cx="29" cy="26" r="3"/><path d="M24 15V8M20 8h8"/>' }
