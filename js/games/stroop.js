@@ -43,10 +43,37 @@
       var level = 0, streak = 0, wrongStreak = 0, maxLevel = 0;
       var n = 0, correct = 0, rts = [], locked = true, cur = null, shownAt = 0;
       var timers = [], stopped = false;
+      var deadline = 0, limitMs = 0, raf = 0, hiddenAt = 0;
 
       function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
 
       function rnd(k) { return Math.floor(Math.random() * k); }
+
+      /* จับเวลาต่อข้อด้วยนาฬิกาเดียว (performance.now) ทั้งแถบเวลาและการหมดเวลาอ่านจากค่าเดียวกัน
+         ไม่ใช้ setTimeout คู่กับ CSS transition เพราะสองตัวนี้เดินไม่พร้อมกัน ทำให้แถบกับเวลาจริงเพี้ยน */
+      function startTimer(limit) {
+        limitMs = limit;
+        deadline = performance.now() + limit;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(tick);
+      }
+      function stopTimer() { cancelAnimationFrame(raf); }
+      function tick() {
+        if (stopped || locked) return;
+        var left = deadline - performance.now();
+        bar.style.transform = 'scaleX(' + Math.max(0, left / limitMs) + ')';
+        if (left <= 0) { answer(null); return; }
+        raf = requestAnimationFrame(tick);
+      }
+
+      /* สลับแท็บหรือย่อหน้าต่าง: หยุดนับเวลา กลับมาแล้วเดินต่อจากเดิม ไม่ให้เสียคะแนนโดยไม่ตั้งใจ */
+      function onVis() {
+        if (document.hidden) { hiddenAt = performance.now(); stopTimer(); return; }
+        if (!hiddenAt) return;
+        var gap = performance.now() - hiddenAt;
+        hiddenAt = 0;
+        if (!locked && !stopped) { deadline += gap; shownAt += gap; stopTimer(); raf = requestAnimationFrame(tick); }
+      }
 
       function next() {
         if (stopped) return;
@@ -66,18 +93,15 @@
         var limit = p.baseSec * 1000 * TIME_FACTOR[level];
         bar.style.transition = 'none';
         bar.style.transform = 'scaleX(1)';
-        void bar.offsetWidth;
-        bar.style.transition = 'transform ' + (limit / 1000) + 's linear';
-        bar.style.transform = 'scaleX(0)';
-
         locked = false;
         shownAt = performance.now();
-        later(function () { answer(null); }, limit);
+        startTimer(limit);
       }
 
       function answer(i) {
         if (locked || stopped) return;
         locked = true;
+        stopTimer();
         var rt = Math.round(performance.now() - shownAt);
         var ok = i === cur.ink;
         if (ok) {
@@ -96,7 +120,6 @@
                                       : 'ไม่ถูก · คำตอบคือ ' + colors[cur.ink].name;
         }
         api.hud({ score: correct });
-        bar.style.transition = 'none';
         later(function () { if (n >= p.trials) finish(); else next(); }, pause);
       }
 
@@ -119,9 +142,17 @@
       });
 
       api.hud({ round: 'ข้อ 1 จาก ' + p.trials, score: 0 });
+      document.addEventListener('visibilitychange', onVis);
       later(next, 400);
 
-      return { stop: function () { stopped = true; timers.forEach(clearTimeout); } };
+      return {
+        stop: function () {
+          stopped = true;
+          timers.forEach(clearTimeout);
+          stopTimer();
+          document.removeEventListener('visibilitychange', onVis);
+        }
+      };
     }
   };
 })();
