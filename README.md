@@ -10,6 +10,7 @@ MeditSkill/
 ├── games/                หน้าเว็บของแต่ละเกม
 │   ├── breathing.html    ฝึกหายใจ
 │   ├── memory.html       จำลำดับแสง
+│   ├── gonogo.html       ยับยั้งชั่งใจ
 │   └── stroop.html       ตัวอักษรสีอะไร
 ├── css/
 │   └── game.css          สีและหน้าตา (สีธีมอยู่ใน :root บนสุด)
@@ -23,6 +24,7 @@ MeditSkill/
 │   └── games/            ตรรกะของแต่ละเกม
 │       ├── breathing.js
 │       ├── memory.js
+│       ├── gonogo.js
 │       └── stroop.js
 └── for-web/              ไฟล์ .tsx สำหรับวางในเว็บจริงของทีม (Next.js) ดู "วิธีวาง.md"
 ```

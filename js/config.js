@@ -42,6 +42,16 @@ MeditGames.DIFFICULTY = {
     g4: { trials: 36, colors: 4, baseSec: 2.5 },
     g5: { trials: 36, colors: 4, baseSec: 2.5 },
     g6: { trials: 20, colors: 4, baseSec: 5   }
+  },
+  /* gonogo: trials = จำนวนภาพ, goRatio = สัดส่วนวงกลมส้ม (ที่เหลือเป็นระเบิด),
+     showSec = เวลาที่ภาพโชว์ที่ระดับง่ายสุด (ระดับสูงขึ้นจะสั้นลงเองอัตโนมัติ), gapSec = ช่วงว่างระหว่างภาพ */
+  gonogo: {
+    g1: { trials: 60,  goRatio: 0.75, showSec: 1.6, gapSec: 0.9 },
+    g2: { trials: 80,  goRatio: 0.75, showSec: 1.4, gapSec: 0.8 },
+    g3: { trials: 90,  goRatio: 0.75, showSec: 1.2, gapSec: 0.7 },
+    g4: { trials: 100, goRatio: 0.75, showSec: 1.0, gapSec: 0.6 },
+    g5: { trials: 100, goRatio: 0.75, showSec: 1.0, gapSec: 0.6 },
+    g6: { trials: 75,  goRatio: 0.75, showSec: 1.6, gapSec: 0.9 }
   }
 };
 
@@ -51,7 +61,7 @@ MeditGames.DIFFICULTY = {
 MeditGames.CATALOG = [
   { id: 'memory',    page: 'games/memory.html',    name: 'Memory Sequence',  th: 'จำลำดับแสง',        pillar: 'IQ/EF',
     icon: '<circle cx="15" cy="15" r="8"/><circle cx="33" cy="15" r="8"/><circle cx="15" cy="33" r="8"/><circle cx="33" cy="33" r="8"/>' },
-  { id: 'gonogo',    name: 'Go/No-Go',         th: 'ยับยั้งชั่งใจ',     pillar: 'EF/AQ',
+  { id: 'gonogo',    page: 'games/gonogo.html',    name: 'Go/No-Go',         th: 'ยับยั้งชั่งใจ',     pillar: 'EF/AQ',
     icon: '<circle cx="14" cy="24" r="10"/><path d="M9 24l4 4 7-8"/><circle cx="34" cy="24" r="10"/><path d="M29 19l10 10M39 19l-10 10"/>' },
   { id: 'stroop',    page: 'games/stroop.html',    name: 'Color-Word Stroop', th: 'แยกแยะสีและคำ',    pillar: 'EF',
     icon: '<text x="24" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#2550d9" stroke="none">RED</text>' },
