@@ -1,0 +1,15 @@
+/* สไตล์เฉพาะเกมหาภาพถัดไป (โหลดเฉพาะหน้า games/pattern.html) */
+.pseq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%}
+.ptile{width:52px;height:52px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.ptile svg{width:40px;height:40px}
+.ptile.q{border-style:dashed;border-color:var(--gold);color:var(--gold);font-size:1.6rem;font-weight:600}
+.ptile.filled{border-style:solid;border-color:var(--gold)}
+.popts{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:12px;width:100%;max-width:380px}
+.popt{aspect-ratio:1;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);border-radius:18px;cursor:pointer;padding:0}
+.popt:hover{background:var(--line)}
+.popt svg{width:56px;height:56px}
+.popt.right{border-color:#3DDC84}
+.popt.wrong{border-color:#FF5A5F}
+.ui-large .ptile{width:56px;height:56px}
+.ui-large .popts{max-width:420px}
+.ui-large .popt svg{width:64px;height:64px}
