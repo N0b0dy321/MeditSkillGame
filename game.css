@@ -1,0 +1,56 @@
+:root{
+  --bg:#0A0F2C; --panel:#121A40; --line:#2A3366;
+  --orange:#D9680F; --orange-hi:#F28A1E; --gold:#F6B13C;
+  --text:#FFFFFF; --soft:#C9D0F0; --muted:#9AA3C7;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:'Prompt',system-ui,sans-serif;line-height:1.6}
+.topbar{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.logo{width:32px;height:32px;display:block}
+.brand{font-weight:600;font-size:1.125rem}
+.brand .gold{color:var(--gold)}
+.topbar .sub{margin-left:auto;color:var(--muted);font-size:.875rem}
+main{max-width:480px;margin:0 auto;padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:inherit;font-size:.875rem;cursor:pointer;padding:6px 14px;border-radius:999px;background:var(--panel);color:var(--soft);border:1px solid var(--line)}
+.chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.card.ui-large{font-size:1.2rem}
+.kicker{margin:0;color:var(--gold);font-size:.9rem}
+.title{margin:0;font-size:2rem;font-weight:600;color:var(--gold);line-height:1.3}
+.blurb{margin:0;color:var(--soft);max-width:30ch}
+.btn{font:inherit;font-weight:500;cursor:pointer;border:none;border-radius:999px;padding:.7em 1.8em;color:#fff;background:var(--orange)}
+.btn:hover{background:var(--orange-hi)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--soft)}
+.btn-ghost:hover{background:var(--line)}
+.ui-large .btn{padding:.9em 2.2em;font-size:1.2rem}
+.hud{display:flex;justify-content:space-between;width:100%;color:var(--muted);font-size:.9rem}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;flex:1}
+.orb-wrap{position:relative;width:min(260px,70vw);aspect-ratio:1;display:grid;place-items:center}
+.orb-ring{position:absolute;inset:0;border-radius:50%;border:1px solid #3A4378}
+.orb{width:100%;height:100%;border-radius:50%;background:var(--orange-hi);border:3px solid #FFB347;box-shadow:0 0 60px rgba(242,138,30,.45);transform:scale(.45)}
+.phase{margin:0;font-size:1.6rem;font-weight:500;min-height:2.4rem}
+.feedback{margin:0;color:var(--gold);min-height:1.5rem}
+.count{margin:0;font-size:2.6rem;font-weight:600;color:var(--gold);line-height:1;min-height:2.6rem}
+.feedback.good{color:var(--gold)}
+.btn.btn-hold{width:100%;padding:1.3em 1em;font-size:1.2rem;border-radius:22px;background:var(--bg);color:var(--soft);border:2px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+.btn.btn-hold.ok{border-color:var(--gold)}
+.btn.btn-hold.pressed{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.btn-hold.pressed.ok{border-color:var(--gold)}
+.score-big{font-size:3.2rem;font-weight:600;color:var(--gold);line-height:1}
+.score-big small{font-size:1.1rem;color:var(--muted);font-weight:400}
+.stars{display:flex;gap:6px;font-size:2.2rem;color:var(--line)}
+.star.on{color:var(--gold)}
+.save-note{margin:0;color:var(--muted);font-size:.85rem;max-width:30ch}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.howto{list-style:none;margin:0;padding:0;display:grid;gap:12px;width:100%;text-align:left;counter-reset:step}
+.howto li{counter-increment:step;display:grid;grid-template-columns:2rem 1fr;column-gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.howto li::before{content:counter(step);grid-row:span 2;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--orange);color:#fff;font-weight:600}
+.howto b{color:var(--gold);font-weight:500}
+.howto span{color:var(--soft);font-size:.9375rem}
+.howto-title{margin:0;font-size:1.125rem;font-weight:500;color:var(--soft);width:100%;text-align:left}
+.hint{margin:0;color:var(--muted);font-size:.875rem}
+.tip{margin:0;color:var(--muted);font-size:.875rem;max-width:34ch}
+.ui-large .howto span{font-size:1.1rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.orb{box-shadow:none}}
