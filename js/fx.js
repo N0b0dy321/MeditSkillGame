@@ -193,3 +193,14 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* หน้าเกม: โหลดสอนเล่นแบบภาพเคลื่อนไหว (js/tutorial.js) */
+(function () {
+  var cs = document.currentScript;
+  if (!document.body || !document.body.getAttribute('data-game')) return;
+  var src = cs && cs.src ? cs.src.replace(/fx\.js.*$/, 'tutorial.js') : '';
+  if (!src) return;
+  var j = document.createElement('script');
+  j.src = src;
+  document.head.appendChild(j);
+})();
