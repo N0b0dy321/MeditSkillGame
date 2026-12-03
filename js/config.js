@@ -67,12 +67,28 @@ MeditGames.CATALOG = [
     icon: '<text x="24" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#2550d9" stroke="none">RED</text>' },
   { id: 'breathing', page: 'games/breathing.html', name: 'Breathing Bubble', th: 'คุมจังหวะหายใจ',    pillar: 'EQ',
     icon: '<circle cx="24" cy="24" r="5"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="18"/>' },
-  { id: 'tidy',      name: 'Tidy Room',        th: 'จัดของเข้าที่',      pillar: 'MQ/EF',
+  { id: 'tidy',      page: 'games/tidy.html',      name: 'Tidy Room',        th: 'จัดของเข้าที่',      pillar: 'MQ/EF',
     icon: '<rect x="8" y="21" width="32" height="19" rx="3"/><path d="M8 21l6-9h20l6 9"/>' },
-  { id: 'fish',      name: 'Focus Fish',       th: 'มองตามปลาตัวจริง',  pillar: 'EF',
+  { id: 'fish',      page: 'games/fish.html',      name: 'Focus Fish',       th: 'มองตามปลาตัวจริง',  pillar: 'EF',
     icon: '<ellipse cx="21" cy="24" rx="14" ry="9"/><path d="M35 24l9-9v18z"/><circle cx="14" cy="22" r="1.6" fill="currentColor"/>' },
   { id: 'pattern',   page: 'games/pattern.html',   name: 'Pattern Next',     th: 'หาภาพถัดไป',        pillar: 'IQ',
     icon: '<rect x="3" y="17" width="12" height="12"/><path d="M19 29l6-12 6 12z"/><circle cx="40" cy="23" r="6"/>' },
-  { id: 'robot',     name: 'Code a Robot',     th: 'เขียนโค้ดสั้นๆ',    pillar: 'Creative',
+  { id: 'robot',     page: 'games/robot.html',     name: 'Code a Robot',     th: 'เขียนโค้ดสั้นๆ',    pillar: 'Creative',
     icon: '<rect x="10" y="15" width="28" height="22" rx="4"/><circle cx="19" cy="26" r="3"/><circle cx="29" cy="26" r="3"/><path d="M24 15V8M20 8h8"/>' }
 ];
+
+/* โหลดลูกเล่น animation (css/fx.css + js/fx.js) ให้ทุกหน้าที่ใช้ config.js
+   ถ้าอยากปิดลูกเล่น แค่ลบก้อนนี้ทิ้ง ที่เหลือไม่กระทบ */
+(function () {
+  var s = document.currentScript;
+  if (!s || !s.src) return;
+  var base = s.src.replace(/js\/config\.js.*$/, '');
+  var l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = base + 'css/fx.css';
+  document.head.appendChild(l);
+  var j = document.createElement('script');
+  j.src = base + 'js/fx.js';
+  j.defer = true;
+  document.head.appendChild(j);
+})();

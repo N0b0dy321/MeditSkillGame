@@ -1,0 +1,176 @@
+/* ลูกเล่น animation ของทั้งเว็บ (ไฟล์แยก ไม่แตะ game.css)
+   ทุกอย่างอยู่ใน media query นี้ ผู้ใช้ที่ตั้งค่า "ลดการเคลื่อนไหว" ในเครื่องจะไม่เห็นแอนิเมชัน */
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes fxup    { from { opacity: 0; transform: translateY(14px) } to { opacity: var(--o, 1); transform: none } }
+  @keyframes fxfade  { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes fxpop   { 0% { transform: scale(.7); opacity: .3 } 60% { transform: scale(1.12); opacity: 1 } 100% { transform: scale(1) } }
+  @keyframes fxbump  { 0%,100% { transform: scale(1) } 40% { transform: scale(1.25); color: var(--gold) } }
+  @keyframes fxshake { 0%,100% { transform: translateX(0) } 20% { transform: translateX(-7px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(3px) } }
+  @keyframes fxglow  { 0%,100% { filter: drop-shadow(0 0 2px rgba(242,138,30,.35)) } 50% { filter: drop-shadow(0 0 9px rgba(246,177,60,.85)) } }
+  @keyframes fxstar  { 0% { transform: scale(0) rotate(-60deg); opacity: 0 } 70% { transform: scale(1.35) rotate(8deg); opacity: 1 } 100% { transform: scale(1) rotate(0) } }
+  @keyframes fxwiggle{ 0%,100% { transform: rotate(0) } 25% { transform: rotate(-9deg) scale(1.08) } 75% { transform: rotate(9deg) scale(1.08) } }
+  @keyframes fxbob   { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-2px) scale(1.06) } }
+  @keyframes fxfall  { 0% { transform: translate(0,-12vh) rotate(0); opacity: 1 }
+                       100% { transform: translate(var(--dx), 108vh) rotate(var(--r)); opacity: .9 } }
+
+  /* โลโก้เรืองแสงเบาๆ */
+  .logo { animation: fxglow 3.6s ease-in-out infinite }
+
+  /* หน้าแรก: ของแต่ละส่วนค่อยๆ เลื่อนขึ้น การ์ดเกมเรียงทีละใบ */
+  .hero, .agebar, .backrow, .card, .gcard { animation: fxup .5s ease backwards }
+  .gcard.soon { --o: .55 }
+  .grid .gcard:nth-child(1) { animation-delay: .05s }
+  .grid .gcard:nth-child(2) { animation-delay: .12s }
+  .grid .gcard:nth-child(3) { animation-delay: .19s }
+  .grid .gcard:nth-child(4) { animation-delay: .26s }
+  .grid .gcard:nth-child(5) { animation-delay: .33s }
+  .grid .gcard:nth-child(6) { animation-delay: .40s }
+  .grid .gcard:nth-child(7) { animation-delay: .47s }
+  .grid .gcard:nth-child(8) { animation-delay: .54s }
+  .gcard { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease }
+  .gcard:not(.soon):hover { transform: translateY(-5px); box-shadow: 0 10px 24px rgba(0,0,0,.35) }
+  .gcard:not(.soon):hover .gicon { animation: fxwiggle .6s ease }
+  .gcard:not(.soon):active { transform: translateY(-1px) scale(.98) }
+
+  /* ปุ่ม */
+  .btn { transition: transform .12s ease, box-shadow .2s ease, background .2s ease }
+  .btn:not(.btn-ghost):not(:disabled):hover { box-shadow: 0 6px 18px rgba(242,138,30,.4) }
+  .btn:not(:disabled):active, .pad:not(:disabled):active { transform: scale(.95) }
+  .chip { transition: background .2s ease, border-color .2s ease, transform .12s ease }
+  .chip:active { transform: scale(.94) }
+  .chip[aria-pressed="true"] { animation: fxpop .3s ease }
+
+  /* หน้าจอในเกม: เนื้อหาแต่ละช่วงค่อยๆ ปรากฏ */
+  #game > * { animation: fxup .4s ease backwards }
+  #game > :nth-child(2) { animation-delay: .06s }
+  #game > :nth-child(3) { animation-delay: .12s }
+  #game > :nth-child(4) { animation-delay: .18s }
+  #game > :nth-child(5) { animation-delay: .24s }
+  #game > :nth-child(n+6) { animation-delay: .30s }
+
+  /* ข้อความและคะแนนที่เปลี่ยนระหว่างเล่น (คลาส fx-* ใส่โดย js/fx.js) */
+  .fx-in    { animation: fxfade .35s ease }
+  .fx-pop   { animation: fxpop .45s ease }
+  .fx-shake { animation: fxshake .4s ease }
+  .fx-bump  { animation: fxbump .35s ease }
+
+  /* หน้าสรุปคะแนน */
+  .score-big { animation: fxpop .6s cubic-bezier(.2,1.4,.4,1) .1s backwards }
+  .stars .star.on { animation: fxstar .55s cubic-bezier(.2,1.6,.4,1) backwards }
+  .stars .star:nth-child(1) { animation-delay: .5s }
+  .stars .star:nth-child(2) { animation-delay: .8s }
+  .stars .star:nth-child(3) { animation-delay: 1.1s }
+
+  /* เกมจัดของ / หุ่นยนต์ / ปลา */
+  .slot.right { animation: fxpop .4s ease }
+  .slot.wrong { animation: fxshake .4s ease }
+  .rcell svg  { animation: fxbob 2.4s ease-in-out infinite }
+
+  /* ดอกไม้กระดาษตอนได้ 3 ดาว (สร้างโดย js/fx.js) */
+  .fx-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50 }
+  .fx-confetti i { position: absolute; top: 0; left: var(--x); width: 9px; height: 14px; border-radius: 2px;
+                   background: var(--c); animation: fxfall var(--d) cubic-bezier(.25,.6,.5,1) forwards; animation-delay: var(--w) }
+}
+
+/* ===== ชุดที่ 2: ให้ดูว้าว (พื้นหลังมีชีวิต, การ์ดเอียงตามเมาส์, ปุ่มกระเพื่อม, เปลี่ยนหน้านุ่มๆ) ===== */
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes fxdrift   { 0% { transform: translate(0,0) scale(1) } 100% { transform: translate(var(--tx), var(--ty)) scale(1.25) } }
+  @keyframes fxrise    { 0% { transform: translateY(0) scale(.6); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(-110vh) scale(1.1); opacity: 0 } }
+  @keyframes fxshine   { 0% { background-position: 120% 0 } 100% { background-position: -120% 0 } }
+  @keyframes fxpagein  { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes fxbtnrip  { to { transform: scale(2.6); opacity: 0 } }
+  @keyframes fxripple  { 0% { transform: scale(.55); opacity: .7 } 100% { transform: scale(1.6); opacity: 0 } }
+  @keyframes fxorbglow { 0%,100% { box-shadow: 0 0 50px rgba(242,138,30,.4) } 50% { box-shadow: 0 0 95px rgba(246,177,60,.8) } }
+  @keyframes fxflashg  { 0% { box-shadow: 0 0 0 rgba(246,177,60,0) } 35% { box-shadow: 0 0 36px rgba(246,177,60,.75), inset 0 0 28px rgba(246,177,60,.18) } 100% { box-shadow: 0 0 0 rgba(246,177,60,0) } }
+  @keyframes fxflashb  { 0% { box-shadow: 0 0 0 rgba(255,90,95,0) } 35% { box-shadow: 0 0 30px rgba(255,90,95,.6), inset 0 0 24px rgba(255,90,95,.14) } 100% { box-shadow: 0 0 0 rgba(255,90,95,0) } }
+
+  /* พื้นหลังมีชีวิต: แสงสามก้อนลอยช้าๆ และฟองลอยขึ้น (สร้างโดย js/fx.js) */
+  .fx-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none }
+  .fx-bg b { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .32; will-change: transform;
+             animation: fxdrift 20s ease-in-out infinite alternate }
+  .fx-bg b:nth-child(1) { width: 52vmax; height: 52vmax; left: -16vmax; top: -14vmax; background: #F28A1E; --tx: 14vmax; --ty: 10vmax }
+  .fx-bg b:nth-child(2) { width: 46vmax; height: 46vmax; right: -14vmax; top: 18vh; background: #5B49FF; --tx: -12vmax; --ty: 8vmax; animation-duration: 26s }
+  .fx-bg b:nth-child(3) { width: 40vmax; height: 40vmax; left: 22vw; bottom: -20vmax; background: #2E5BC0; --tx: 8vmax; --ty: -10vmax; animation-duration: 23s }
+  .fx-bg i { position: absolute; bottom: -24px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+             background: rgba(255,255,255,.16); box-shadow: 0 0 10px rgba(255,255,255,.2);
+             animation: fxrise var(--d) linear infinite; animation-delay: var(--w) }
+
+  /* เปลี่ยนหน้าแบบจางเข้า-จางออก (ใช้ opacity อย่างเดียว เพื่อไม่ให้พื้นหลังที่ตรึงไว้เพี้ยน) */
+  body { animation: fxpagein .45s ease }
+  body.fx-leave { opacity: 0; transition: opacity .22s ease }
+
+  /* หัวข้อหน้าแรกมีแสงวิ่งผ่าน */
+  .hero-title { background: linear-gradient(100deg, var(--gold) 25%, #FFFFFF 45%, var(--gold) 65%);
+                background-size: 220% 100%; -webkit-background-clip: text; background-clip: text;
+                -webkit-text-fill-color: transparent; color: transparent; animation: fxshine 5s linear infinite }
+
+  /* การ์ดเกม: เอียงตามเมาส์ + แสงตามเมาส์ (ตัวแปร --mx --my --rx --ry ตั้งโดย js/fx.js) */
+  .gcard { position: relative; overflow: hidden; transform-style: preserve-3d }
+  .gcard::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+                   background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(246,177,60,.26), transparent 62%) }
+  .gcard:not(.soon):hover::before { opacity: 1 }
+  .gcard:not(.soon):hover { transform: translateY(-5px) perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+                            border-color: var(--gold) }
+  .gcard:not(.soon) .gicon { animation: fxbob 3.2s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(246,177,60,.45)) }
+  .gcard:not(.soon):hover .gicon { animation: fxwiggle .6s ease }
+  .gcard .pill { position: relative }
+
+  /* ปุ่ม: กระเพื่อมตรงจุดที่กด */
+  .btn, .chip, .dirbtn, .pad { position: relative; overflow: hidden }
+  .fx-rip { position: absolute; border-radius: 50%; background: rgba(255,255,255,.45); pointer-events: none;
+            transform: scale(0); animation: fxbtnrip .6s ease-out forwards }
+
+  /* เกมหายใจ: ลูกแก้วเรืองแสงเป็นจังหวะ และมีวงคลื่นแผ่ออก */
+  .orb { animation: fxorbglow 3.4s ease-in-out infinite }
+  .orb-wrap::before, .orb-wrap::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+        border: 2px solid rgba(246,177,60,.55); pointer-events: none; animation: fxripple 3.6s ease-out infinite }
+  .orb-wrap::after { animation-delay: 1.8s }
+
+  /* แฟลชรอบการ์ดเมื่อถูก/ผิด */
+  .fx-flash-good { animation: fxflashg .8s ease }
+  .fx-flash-bad  { animation: fxflashb .7s ease }
+
+  /* หน้าสรุป: ดาวและคะแนนเรืองแสง */
+  .star.on { text-shadow: 0 0 14px rgba(246,177,60,.85) }
+  .score-big { text-shadow: 0 0 22px rgba(246,177,60,.45) }
+
+  /* การ์ดเกมให้เรืองเล็กน้อย */
+  .card { box-shadow: 0 10px 40px rgba(0,0,0,.25) }
+}
+
+
+/* ===== v3: พื้นหลังใหม่ (ดาวระยิบ + แสงออโรราสีนุ่ม) และหน้าอ้างอิง ===== */
+@keyframes fxtwinkle { 0%,100% { opacity: .15; transform: scale(.7) } 50% { opacity: .95; transform: scale(1.25) } }
+@keyframes fxshoot   { 0% { transform: translate(0,0) rotate(-28deg); opacity: 0 } 4% { opacity: 1 } 14% { transform: translate(-70vmax,38vmax) rotate(-28deg); opacity: 0 } 100% { transform: translate(-70vmax,38vmax) rotate(-28deg); opacity: 0 } }
+@keyframes fxauro    { 0% { transform: translate(0,0) scale(1) } 100% { transform: translate(var(--tx), var(--ty)) scale(1.18) } }
+@keyframes fxpulse   { 0%,100% { box-shadow: 0 0 0 0 rgba(246,177,60,.45) } 50% { box-shadow: 0 0 0 9px rgba(246,177,60,0) } }
+@keyframes fxheadin  { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-bg { background: radial-gradient(120% 80% at 50% 0%, rgba(60,70,170,.18), transparent 60%) }
+  .fx-bg b { filter: blur(90px); opacity: .22; animation-name: fxauro }
+  .fx-bg b:nth-child(1) { width: 38vmax; height: 38vmax; left: -10vmax; top: -12vmax; background: #4C5BD4; --tx: 10vmax; --ty: 6vmax }
+  .fx-bg b:nth-child(2) { width: 34vmax; height: 34vmax; right: -10vmax; top: 30vh; background: #7B4DD8; --tx: -8vmax; --ty: 6vmax }
+  .fx-bg b:nth-child(3) { width: 30vmax; height: 30vmax; left: 30vw; bottom: -16vmax; background: #E8963A; opacity: .14; --tx: 6vmax; --ty: -8vmax }
+  .fx-bg i { bottom: auto; top: var(--y); background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,.55);
+             animation: fxtwinkle var(--d) ease-in-out infinite; animation-delay: var(--w); opacity: .15 }
+  .fx-bg s { position: absolute; top: 8vh; right: 12vw; width: 140px; height: 2px; opacity: 0;
+             background: linear-gradient(90deg, transparent, #fff); border-radius: 2px;
+             animation: fxshoot 11s linear infinite }
+  .fx-bg s:nth-of-type(2) { top: 38vh; right: 40vw; animation-duration: 17s; animation-delay: 6s }
+
+  main.ref .ref-title { background: linear-gradient(100deg, var(--gold) 30%, #fff 50%, var(--gold) 70%); background-size: 220% 100%;
+                        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+                        animation: fxheadin .7s ease backwards, fxshine 6s linear infinite }
+  .fx-reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1) }
+  .fx-reveal.in { opacity: 1; transform: none }
+  .study { transition: border-color .25s, box-shadow .25s, transform .25s }
+  .study:hover { border-color: rgba(246,177,60,.55); box-shadow: 0 10px 34px rgba(246,177,60,.12); transform: translateY(-2px) }
+  .facts li { transition: transform .2s, border-color .2s }
+  .facts li:hover { transform: translateY(-3px); border-color: var(--gold) }
+  .level { animation: fxglow 3s ease-in-out infinite }
+  .tldr b { box-shadow: 0 0 0 0 rgba(246,177,60,.5); animation: fxpulse 2.8s ease-in-out infinite }
+  .rrow { transition: border-color .2s, background .2s, transform .2s }
+  .rrow:not(.rhead):hover { border-color: rgba(246,177,60,.5); transform: translateX(4px) }
+}
