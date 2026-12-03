@@ -1,0 +1,13 @@
+/* สไตล์เฉพาะเกมมองตามปลา (โหลดเฉพาะหน้า games/fish.html) */
+.pond{position:relative;width:100%;max-width:420px;aspect-ratio:1;border-radius:20px;overflow:hidden;
+  background:radial-gradient(circle at 30% 20%,#1B2A66 0%,#101A4A 70%);border:2px solid var(--line);
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:default}
+.pond.pick{cursor:pointer;border-color:var(--gold)}
+.fish{position:absolute;left:0;top:0;width:var(--fs,46px);height:var(--fs,46px);pointer-events:none;will-change:transform}
+.fish svg{width:100%;height:100%;display:block;overflow:visible}
+.fish .ring{position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--gold);opacity:0;pointer-events:none}
+.fish.mark .ring{opacity:1;animation:fishpulse 1s ease-in-out infinite}
+.fish.right .ring{opacity:1;border-color:#3DDC84;animation:none}
+.fish.wrong .ring{opacity:1;border-color:#FF5A5F;animation:none}
+@keyframes fishpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.55}}
+.ui-large .pond{max-width:460px}

@@ -1,0 +1,65 @@
+/* สไตล์หน้า "ที่มาและอ้างอิง" และลิงก์ท้ายหน้าแรก (ไฟล์แยก ไม่แตะ game.css) */
+main.ref{max-width:720px}
+.ref-title{margin:8px 0 8px;font-size:2rem;font-weight:700;color:var(--gold);line-height:1.2}
+.ref-lead{margin:0 0 8px;color:var(--soft)}
+main.ref h2{margin:28px 0 12px;font-size:1.25rem;font-weight:600;color:var(--text)}
+.reftable{display:grid;gap:8px}
+.rrow{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:12px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--soft);font-size:.9375rem}
+.rrow span:first-child{color:var(--gold);font-weight:500}
+.rhead{background:transparent;border:none;color:var(--muted);font-size:.8125rem;padding-top:0;padding-bottom:0}
+.rhead span:first-child{color:var(--muted);font-weight:400}
+.notes{margin:0;padding-left:1.2em;color:var(--soft);font-size:.9375rem;display:grid;gap:6px}
+.sitefoot{text-align:center;margin:32px 0 8px;font-size:.875rem}
+.sitefoot a{color:var(--muted)}
+.sitefoot a:hover{color:var(--gold)}
+@media (max-width:480px){.rrow{grid-template-columns:1fr}.rhead{display:none}}
+
+.tldr{display:grid;gap:8px}
+.tldr p{margin:0;display:grid;grid-template-columns:2rem 1fr;gap:12px;align-items:center;padding:12px 14px;background:var(--panel);border:1px solid var(--gold);border-radius:12px}
+.tldr b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--gold);color:var(--bg)}
+.tldr span{color:var(--text)}
+.study{margin:0 0 14px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.study-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tag{color:var(--gold);font-weight:500;font-size:.875rem}
+.level{font-size:.78rem;font-weight:600;padding:2px 12px;border-radius:999px;border:1px solid}
+.lv-good{color:#7BE3A5;border-color:#7BE3A5}
+.lv-mid{color:var(--gold);border-color:var(--gold)}
+.lv-warn{color:#FFB38A;border-color:#FFB38A}
+.study h3{margin:10px 0 12px;font-size:1.125rem;font-weight:600;line-height:1.4}
+.facts{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{display:flex;flex-direction:column;min-width:96px;padding:8px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.facts b{color:var(--gold);font-size:1.35rem;font-weight:700;line-height:1.2}
+.facts span{color:var(--muted);font-size:.78rem}
+.plain{margin:0 0 10px;color:var(--text)}
+.study details{border-top:1px solid var(--line);padding-top:10px}
+.study summary{cursor:pointer;color:var(--soft);font-size:.9rem}
+.study details p{margin:8px 0 0;color:var(--soft);font-size:.875rem}
+.study .cite{color:var(--muted)}
+.study details a{display:inline-block;margin-top:8px;color:var(--orange-hi);font-size:.9rem}
+
+.ref-hint{margin:-4px 0 10px;color:var(--muted);font-size:.8125rem}
+.rrow a{color:var(--gold);text-decoration:none;font-weight:500}
+.rrow a:hover{text-decoration:underline}
+.gsec{margin:0 0 22px;scroll-margin-top:16px}
+.gtitle{margin:0 0 2px;font-size:1.2rem;font-weight:600;color:var(--gold)}
+.gtitle small{color:var(--muted);font-weight:400;font-size:.85rem;margin-left:6px}
+.gskill{margin:0 0 10px;color:var(--soft);font-size:.9rem}
+.study h4{margin:10px 0 12px;font-size:1.05rem;font-weight:600;line-height:1.4}
+.gsec:target .gtitle{text-decoration:underline}
+
+/* กล่องอธิบายความยากหน้าแรก */
+.agenote{margin:0 0 18px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.an-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.an-age{color:var(--gold);font-weight:600}
+.an-dots{display:flex;gap:5px;align-items:center}
+.an-dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.an-dots i.on{background:var(--gold);box-shadow:0 0 8px rgba(246,177,60,.6)}
+.an-dots em{margin-left:6px;font-style:normal;color:var(--soft);font-size:.85rem}
+.an-sum{margin:8px 0 6px;color:var(--text)}
+.agenote summary{cursor:pointer;color:var(--soft);font-size:.9rem}
+.agenote ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.agenote li{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:10px;padding:8px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:.9rem}
+.agenote li b{color:var(--gold);font-weight:500}
+.agenote li span{color:var(--soft)}
+.an-foot{margin:10px 0 0;color:var(--muted);font-size:.8rem}
+@media (max-width:480px){.agenote li{grid-template-columns:1fr;gap:2px}}
