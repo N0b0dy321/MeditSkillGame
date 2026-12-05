@@ -41,7 +41,7 @@
       }
       var readySec = p.ready != null ? p.ready : 3;
       var pressed = false, ready = true, idx = 0, round = 1, phaseEnd = 0;
-      var total = 0, match = 0, timer = null, tick = null, stopped = false;
+      var total = 0, match = 0, totDown = 0, matDown = 0, totUp = 0, matUp = 0, timer = null, tick = null, stopped = false;
 
       function refresh() {
         if (ready) {
@@ -98,6 +98,7 @@
         var ph = phases[idx];
         total++;
         if (pressed === ph.down) match++;
+        if (ph.down) { totDown++; if (pressed) matDown++; } else { totUp++; if (!pressed) matUp++; }
         countEl.textContent = Math.max(1, Math.ceil((phaseEnd - Date.now()) / 1000));
         api.hud({ score: pct() });
       }
@@ -126,7 +127,17 @@
       }
 
       function finish() {
-        api.finish({ score: pct(), maxScore: 100 });
+        function pc(a, b) { return b ? Math.round(a / b * 100) : 0; }
+        api.finish({
+          score: pct(),
+          maxScore: 100,
+          extra: [
+            'ครบ ' + p.rounds + ' รอบ · ตรงจังหวะรวม ' + pc(match, total) + '%',
+            'ช่วงกดค้าง (หายใจเข้า-ค้างไว้) ตรง ' + pc(matDown, totDown) + '%',
+            'ช่วงปล่อยนิ้ว (หายใจออก) ตรง ' + pc(matUp, totUp) + '%',
+            'คะแนนหักค่าพื้นฐานออกแล้ว: กดค้างตลอดหรือไม่กดเลยจะได้ 0'
+          ]
+        });
       }
 
       api.hud({ round: 'เตรียมพร้อม', score: 0 });

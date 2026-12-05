@@ -174,3 +174,57 @@
   .rrow { transition: border-color .2s, background .2s, transform .2s }
   .rrow:not(.rhead):hover { border-color: rgba(246,177,60,.5); transform: translateX(4px) }
 }
+
+/* ===== ปรับสัดส่วนให้พอดีมือถือ / แท็บเล็ต (ไม่เกี่ยวกับ animation จึงอยู่นอก media ด้านบน) ===== */
+@media (pointer: coarse) {
+  .chip, .btn { min-height: 44px }
+  .chip { display: inline-flex; align-items: center }
+}
+
+/* มือถือ: ย่อส่วนหัวให้เกมมีที่มากขึ้น แถบเลือกวัยเลื่อนแนวนอนแทนการขึ้นบรรทัดใหม่ */
+@media (max-width: 600px) {
+  .topbar { padding: 10px 14px }
+  .topbar .sub { display: none }
+  main:not(.wide) { padding: 12px 14px 20px }
+  main:not(.wide) .backrow { margin-bottom: 4px }
+  main:not(.wide) .agebar { margin-bottom: 8px }
+  main:not(.wide) .agebar .agelabel { font-size: .8rem }
+  main:not(.wide) .agebar .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px 10px; padding: 2px 14px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch }
+  main:not(.wide) .agebar .chips::-webkit-scrollbar { display: none }
+  main:not(.wide) .agebar .chip { flex: 0 0 auto }
+  .card { padding: 16px; min-height: calc(100vh - 240px); min-height: calc(100dvh - 240px) }
+  .title { font-size: 1.6rem }
+  /* หน้าเริ่มเกมยาว: ให้ปุ่มเริ่มเล่นลอยติดขอบล่างเสมอ */
+  #game #go { position: sticky; bottom: 12px; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,.55) }
+  .howto, .howto li { text-align: left }
+  .orb-wrap { width: min(220px, 62vw, 34vh) }
+  .phase { font-size: 1.35rem }
+}
+
+/* จอเตี้ย (มือถือแนวนอน): ไม่บังคับความสูงขั้นต่ำของการ์ด */
+@media (max-height: 520px) {
+  .topbar { padding: 6px 14px }
+  .topbar .sub, main:not(.wide) .agebar .agelabel { display: none }
+  .card { min-height: 0; padding: 12px 18px; gap: 10px }
+  main:not(.wide) { max-width: 760px; padding-top: 8px }
+  .orb-wrap { width: min(150px, 40vh) }
+  .title { font-size: 1.4rem }
+}
+
+/* แท็บเล็ต: ขยายคอลัมน์เกมและตัวหนังสือให้ใหญ่ขึ้นตามจอ */
+@media (min-width: 700px) {
+  main:not(.wide) { max-width: 680px; padding: 28px 24px }
+  main:not(.wide) .card { font-size: 1.12rem; min-height: 620px; padding: 32px }
+  main:not(.wide) .title { font-size: 2.4rem }
+  main:not(.wide) .phase { font-size: 2rem }
+  main:not(.wide) .orb-wrap { width: min(320px, 46vh) }
+  main:not(.wide) .btn { font-size: 1.15rem }
+  main:not(.wide) .chip { font-size: 1rem; padding: 8px 18px }
+  main.wide { max-width: 1080px }
+}
+/* แท็บเล็ตแนวนอน: เตี้ยกว่ากว้าง ให้การ์ดพอดีหน้าจอ */
+@media (min-width: 700px) and (max-height: 820px) and (orientation: landscape) {
+  main:not(.wide) { max-width: 760px; padding-top: 14px }
+  main:not(.wide) .card { min-height: calc(100vh - 230px); min-height: calc(100dvh - 230px); padding: 22px }
+  main:not(.wide) .orb-wrap { width: min(250px, 38vh) }
+}

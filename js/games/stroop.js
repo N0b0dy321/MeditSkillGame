@@ -109,7 +109,7 @@
           rts.push(rt);
           wrongStreak = 0;
           streak++;
-          if (streak >= 3 && level < 4) { level++; streak = 0; if (level > maxLevel) maxLevel = level; }
+          if (streak >= 3 && level < (p.maxLevel != null ? p.maxLevel : 4)) { level++; streak = 0; if (level > maxLevel) maxLevel = level; }
           fb.textContent = 'ถูกต้อง';
           fb.classList.add('good');
         } else {
