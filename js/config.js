@@ -29,19 +29,20 @@ MeditGames.DIFFICULTY = {
     g1: { startLen: 2, target: 4, lives: 3, litMs: 800, stepMs: 1100 },
     g2: { startLen: 2, target: 5, lives: 2, litMs: 700, stepMs: 1000 },
     g3: { startLen: 2, target: 6, lives: 2, litMs: 550, stepMs: 850  },
-    g4: { startLen: 2, target: 8, lives: 1, litMs: 450, stepMs: 700  },
-    g5: { startLen: 2, target: 8, lives: 1, litMs: 450, stepMs: 700  },
+    g4: { startLen: 2, target: 8, lives: 2, litMs: 450, stepMs: 700  },
+    g5: { startLen: 2, target: 8, lives: 2, litMs: 450, stepMs: 700  },
     g6: { startLen: 2, target: 5, lives: 2, litMs: 800, stepMs: 1200 }
   },
   /* stroop: trials = จำนวนข้อ, colors = จำนวนสี (3 หรือ 4),
-     baseSec = เวลาต่อข้อที่ระดับง่ายสุด (ระดับสูงขึ้นจะสั้นลงเองอัตโนมัติ) */
+     baseSec = เวลาต่อข้อที่ระดับง่ายสุด (ระดับสูงขึ้นจะสั้นลงเองอัตโนมัติ),
+     maxLevel = ระดับสูงสุดที่ช่วงวัยนี้ไปถึงได้ (0–4 = ระดับ 1–5) */
   stroop: {
-    g1: { trials: 15, colors: 3, baseSec: 5   },
-    g2: { trials: 20, colors: 3, baseSec: 4   },
-    g3: { trials: 30, colors: 4, baseSec: 3   },
-    g4: { trials: 36, colors: 4, baseSec: 2.5 },
-    g5: { trials: 36, colors: 4, baseSec: 2.5 },
-    g6: { trials: 20, colors: 4, baseSec: 5   }
+    g1: { trials: 15, colors: 3, baseSec: 5,   maxLevel: 1 },
+    g2: { trials: 20, colors: 3, baseSec: 4,   maxLevel: 2 },
+    g3: { trials: 30, colors: 4, baseSec: 3,   maxLevel: 3 },
+    g4: { trials: 36, colors: 4, baseSec: 2.5, maxLevel: 4 },
+    g5: { trials: 36, colors: 4, baseSec: 2.5, maxLevel: 4 },
+    g6: { trials: 20, colors: 4, baseSec: 5,   maxLevel: 3 }
   },
   /* gonogo: trials = จำนวนภาพ, goRatio = สัดส่วนวงกลมส้ม (ที่เหลือเป็นระเบิด),
      showSec = เวลาที่ภาพโชว์ที่ระดับง่ายสุด (ระดับสูงขึ้นจะสั้นลงเองอัตโนมัติ), gapSec = ช่วงว่างระหว่างภาพ */
