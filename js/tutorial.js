@@ -75,7 +75,7 @@
     '@keyframes pq{0%,55%{opacity:1}65%,100%{opacity:0}}@keyframes pa{0%,55%{opacity:0;transform:scale(.5)}70%,100%{opacity:1;transform:scale(1)}}' +
     /* go/no-go */
     '.g-c{position:absolute;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.3rem;color:#fff}' +
-    '.g-go{background:#37C48A;animation:ggo 5s infinite}.g-no{background:#E5484D;animation:gno 5s infinite}' +
+    '.g-go{background:#F28A1E;text-transform:lowercase;animation:ggo 5s infinite}.g-no{background:#1B2147;border:3px solid #5B6499;font-size:2rem;animation:gno 5s infinite}' +
     '@keyframes ggo{0%,40%{opacity:1;transform:scale(1)}46%,100%{opacity:0;transform:scale(.7)}}@keyframes gno{0%,50%{opacity:0;transform:scale(.7)}56%,94%{opacity:1;transform:scale(1)}100%{opacity:0}}' +
     '.g-tap{position:absolute;width:96px;height:96px;border-radius:50%;border:3px solid #fff;opacity:0;animation:gtap 5s infinite}' +
     '@keyframes gtap{0%,10%{opacity:0;transform:scale(1)}20%{opacity:.9;transform:scale(1)}40%{opacity:0;transform:scale(1.7)}100%{opacity:0}}' +
@@ -116,7 +116,7 @@
     stroop: '<div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="s-word">แดง</div><div class="s-btns"><div class="s-b"></div><div class="s-b"></div><div class="s-b"></div><div class="s-b"></div></div></div><div class="sc-cap">ตัวอักษรเป็นสีน้ำเงิน ต้องกดปุ่มสีน้ำเงิน</div>',
     breathing: '<div class="b-orb"></div><div class="b-pill">กดค้าง</div>',
     pattern: '<div class="p-row"><div class="p-c"><div class="p-sq"></div></div><div class="p-c"><div class="p-tr"></div></div><div class="p-c"><div class="p-sq"></div></div><div class="p-c"><div class="p-tr"></div></div><div class="p-c"><div class="p-sq"></div></div><div class="p-c p-q"><b>?</b><div class="p-tr"></div></div></div><div class="sc-cap">หาภาพที่มาต่อในลำดับ</div>',
-    gonogo: '<div class="g-c g-go">GO</div><div class="g-tap"></div><div class="g-c g-no">หยุด</div><div class="sc-cap">สีเขียวกด · สีแดงห้ามกด</div>',
+    gonogo: '<div class="g-c g-go">go</div><div class="g-tap"></div><div class="g-c g-no">✕</div><div class="sc-cap">ส้ม go = แตะ · ระเบิด = ห้ามแตะ</div>',
     fish: '<div class="f-f f-1">' + FISH + '<span class="f-ring"></span></div><div class="f-f f-2">' + FISH + '</div><div class="f-f f-3">' + FISH + '</div><div class="sc-cap">จำปลาตัวที่มีวง แล้วมองตามให้ทัน</div>',
     tidy: '<div class="t-room"><div class="t-s"><div class="t-i"></div></div><div class="t-s"><div class="t-i"></div></div><div class="t-s"><div class="t-i"></div></div></div><div class="sc-cap">จำตำแหน่งของ แล้วนำกลับไปวางให้ถูกที่</div>',
     robot: '<div class="r-cmds"><span class="r-cm">→</span><span class="r-cm">→</span><span class="r-cm">→</span><span class="r-cm">→</span></div><div class="r-track"><div class="r-c"></div><div class="r-c"></div><div class="r-c"></div><div class="r-c"></div><div class="r-c">★</div><div class="r-bot"></div></div><div class="sc-cap">หุ่นยนต์เดินตามคำสั่งทีละช่อง</div>'
