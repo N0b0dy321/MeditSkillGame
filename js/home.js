@@ -12,7 +12,9 @@
     'เลือกช่วงวัยของผู้เล่น แล้วเลือกเกมที่อยากเล่น · เล่นได้ ' + ready.length + ' จาก ' + M.CATALOG.length + ' เกม';
 
   var links = [];
-  M.CATALOG.forEach(function (c) {
+  /* เกมทดลองเล่นฟรี (free: true) ขึ้นก่อน ที่เหลือคงลำดับเดิม */
+  var ordered = M.CATALOG.filter(function (c) { return c.free; }).concat(M.CATALOG.filter(function (c) { return !c.free; }));
+  ordered.forEach(function (c) {
     var ok = !!c.page;
     var el = document.createElement(ok ? 'a' : 'div');
     el.className = 'gcard' + (ok ? '' : ' soon');
@@ -21,6 +23,7 @@
     el.setAttribute('aria-label', c.name + ' ' + c.th + (ok ? '' : ' เร็วๆ นี้'));
     el.innerHTML =
       '<span class="pill">' + c.pillar + '</span>' +
+      (c.free ? '<span class="free-badge">ทดลองเล่นฟรี</span>' : '') +
       '<svg class="gicon" viewBox="0 0 48 48" aria-hidden="true">' + c.icon + '</svg>' +
       '<span class="gname">' + c.name + '</span>' +
       '<span class="gth">' + c.th + '</span>' +

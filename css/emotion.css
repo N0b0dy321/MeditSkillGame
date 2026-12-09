@@ -1,0 +1,11 @@
+/* สไตล์เฉพาะเกมอ่านอารมณ์ (โหลดเฉพาะหน้า games/emotion.html) */
+.efacebox{width:min(100%,260px);aspect-ratio:1;display:grid;place-items:center}
+.efacebox svg{width:100%;height:100%}
+.eopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%;max-width:460px}
+.eopt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:1.05rem}
+.eopt .eico{display:inline-grid;line-height:0}
+.eopt.right{border-color:#1F9D55;box-shadow:0 0 0 2px #1F9D55 inset}
+.eopt.wrong{border-color:#E5484D;box-shadow:0 0 0 2px #E5484D inset}
+.ui-large .efacebox{width:min(100%,300px)}
+.ui-large .eopt{min-height:64px;font-size:1.3rem}
+body[data-game="emotion"] #game{max-width:none}

@@ -1,0 +1,24 @@
+/* สไตล์เฉพาะเกมหาจุดต่าง (โหลดเฉพาะหน้า games/spot.html) */
+.spot-boards{display:grid;grid-template-columns:1fr;gap:12px;width:100%;max-width:440px;margin:0 auto}
+.spot-board{position:relative;border-radius:16px;overflow:hidden;background:var(--bg);border:2px solid var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.spot-board svg{display:block;width:100%;height:auto}
+.spot-board .cell{fill:transparent;cursor:pointer}
+.spot-board .ring{fill:none;stroke-width:2.2;pointer-events:none}
+.spot-board .ring.ok{stroke:#1F9D55}
+.spot-board .ring.miss{stroke:var(--gold);stroke-dasharray:3 2}
+.spot-board .ring.bad{stroke:#E5484D}
+.spot-board .tag{font-size:.7rem;position:absolute;left:8px;top:6px;color:var(--muted);pointer-events:none}
+.spot-info{display:flex;gap:14px;justify-content:center;font-size:.95rem;color:var(--soft);margin:6px 0}
+@media (min-width:700px){.spot-boards{grid-template-columns:1fr 1fr;max-width:min(960px,max(400px,calc((100vh - 420px)*2 + 12px)))}}
+.ui-large .spot-info{font-size:1.15rem}
+.ui-large .spot-boards{max-width:460px}
+@media (min-width:700px){.ui-large .spot-boards{max-width:min(1000px,max(420px,calc((100vh - 420px)*2 + 12px)))}}
+
+/* ขยายพื้นที่เล่นให้ใหญ่ขึ้น (เฉพาะหน้าเกมนี้) */
+body[data-game="spot"] main{max-width:1040px}
+body[data-game="spot"] #game{max-width:none}
+.spot-board+.spot-board{margin:0}
+#game .phase{font-size:1.15rem;min-height:0}
+@media (max-width:699px){body[data-game="spot"] main{padding:12px}#game.card{padding:16px}.spot-boards{max-width:100%}}
+body[data-game="spot"]{overflow-x:hidden}
+html:has(body[data-game="spot"]){overflow-x:hidden}
