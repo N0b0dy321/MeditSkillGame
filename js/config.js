@@ -60,6 +60,10 @@ MeditGames.DIFFICULTY = {
    เกมที่ไม่มีค่า page จะขึ้นเป็น "เร็วๆ นี้"
    เพิ่มเกมใหม่: ทำไฟล์เกม + หน้าเกม (copy จาก games/stroop.html) แล้วใส่ page: 'ชื่อไฟล์.html' ตรงนี้ */
 MeditGames.CATALOG = [
+  { id: 'spot',      page: 'games/spot.html',      name: 'Spot the Difference', th: 'หาจุดต่าง',     pillar: 'EF', free: true,
+    icon: '<rect x="4" y="10" width="18" height="28" rx="3"/><rect x="26" y="10" width="18" height="28" rx="3"/><circle cx="35" cy="24" r="4"/>' },
+  { id: 'emotion',   page: 'games/emotion.html',   name: 'Emotion Reader',   th: 'อ่านอารมณ์',        pillar: 'EQ', free: true,
+    icon: '<circle cx="24" cy="24" r="17"/><circle cx="18" cy="21" r="1.8" fill="currentColor"/><circle cx="30" cy="21" r="1.8" fill="currentColor"/><path d="M16 30q8 7 16 0"/>' },
   { id: 'memory',    page: 'games/memory.html',    name: 'Memory Sequence',  th: 'จำลำดับแสง',        pillar: 'IQ/EF',
     icon: '<circle cx="15" cy="15" r="8"/><circle cx="33" cy="15" r="8"/><circle cx="15" cy="33" r="8"/><circle cx="33" cy="33" r="8"/>' },
   { id: 'gonogo',    page: 'games/gonogo.html',    name: 'Go/No-Go',         th: 'ยับยั้งชั่งใจ',     pillar: 'EF/AQ',

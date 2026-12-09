@@ -99,11 +99,5 @@ main.wide{max-width:980px}
 
 a.btn{display:inline-block;text-decoration:none}
 
-/* Go/No-Go */
-.gng-field{width:min(220px,60vw);aspect-ratio:1;display:grid;place-items:center}
-.stim{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:2.6rem;line-height:1;transform:scale(.6);opacity:0;transition:transform .12s ease-out,opacity .12s}
-.stim.show{transform:scale(1);opacity:1}
-.stim.go{background:var(--orange-hi);border:4px solid #FFB347;color:#fff;box-shadow:0 0 40px rgba(242,138,30,.45)}
-.stim.nogo{position:relative;background:#1b1f33;border:4px solid #4a5280;color:#fff;font-size:3.4rem}
-.stim.nogo::after{content:'';position:absolute;top:-14px;right:22%;width:16px;height:22px;border-radius:4px;background:var(--gold);transform:rotate(30deg)}
-.ui-large .stim{font-size:3.2rem}
+.gcard{position:relative}
+.free-badge{position:absolute;top:10px;right:10px;background:#3DDC84;color:#0A0F2C;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px}

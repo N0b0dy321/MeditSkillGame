@@ -102,6 +102,7 @@
     '.r-cm:nth-child(2){animation-delay:1.5s}.r-cm:nth-child(3){animation-delay:3s}.r-cm:nth-child(4){animation-delay:4.5s}' +
     '@keyframes rcm{0%,24%{border-color:#F6B13C;color:#F6B13C}30%,100%{border-color:#2A3366;color:#C9D0F0}}' +
     /* ทั่วไป */
+    '.sp-b{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:84px;padding:8px;border:2px solid #2A3366;border-radius:10px}.sp-i{width:22px;height:22px;border-radius:50%;background:#F28A1E}.sp-i.sq{border-radius:4px;background:#4C7BFF}.sp-i.d{background:#3DDC84;animation:spd 3s infinite}@keyframes spd{0%,40%{transform:scale(1)}60%,100%{transform:scale(.5)}}.sp-ring{outline:3px solid #3DDC84;outline-offset:3px;border-radius:50%}' +
     '.x-dot{width:70px;height:70px;border-radius:50%;background:#F28A1E;animation:spulse 1.8s infinite}' +
     '@media (prefers-reduced-motion: reduce){.tut-back,.tut,.tut-step,.sc *{animation:none!important}}';
 
@@ -115,6 +116,7 @@
     memory: '<div class="m-grid"><div class="m-t"></div><div class="m-t"></div><div class="m-t"></div><div class="m-t"></div></div><div class="sc-cap">ช่องสีสว่างทีละช่อง จำลำดับไว้</div>',
     stroop: '<div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="s-word">แดง</div><div class="s-btns"><div class="s-b"></div><div class="s-b"></div><div class="s-b"></div><div class="s-b"></div></div></div><div class="sc-cap">ตัวอักษรเป็นสีน้ำเงิน ต้องกดปุ่มสีน้ำเงิน</div>',
     breathing: '<div class="b-orb"></div><div class="b-pill">กดค้าง</div>',
+    spot: '<div class="sp-b"><div class="sp-i"></div><div class="sp-i sq"></div><div class="sp-i sq"></div><div class="sp-i d" style="animation:none"></div></div><div class="sp-b"><div class="sp-i"></div><div class="sp-i sq"></div><div class="sp-i sq"></div><div class="sp-i d sp-ring"></div></div><div class="sc-cap">สองภาพต่างกันตรงไหน แตะตรงนั้น</div>',
     pattern: '<div class="p-row"><div class="p-c"><div class="p-sq"></div></div><div class="p-c"><div class="p-tr"></div></div><div class="p-c"><div class="p-sq"></div></div><div class="p-c"><div class="p-tr"></div></div><div class="p-c"><div class="p-sq"></div></div><div class="p-c p-q"><b>?</b><div class="p-tr"></div></div></div><div class="sc-cap">หาภาพที่มาต่อในลำดับ</div>',
     gonogo: '<div class="g-c g-go">go</div><div class="g-tap"></div><div class="g-c g-no">✕</div><div class="sc-cap">ส้ม go = แตะ · ระเบิด = ห้ามแตะ</div>',
     fish: '<div class="f-f f-1">' + FISH + '<span class="f-ring"></span></div><div class="f-f f-2">' + FISH + '</div><div class="f-f f-3">' + FISH + '</div><div class="sc-cap">จำปลาตัวที่มีวง แล้วมองตามให้ทัน</div>',
