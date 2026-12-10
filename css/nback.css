@@ -1,0 +1,16 @@
+/* สไตล์เฉพาะเกมจำย้อนหลัง (โหลดเฉพาะหน้า games/nback.html) */
+.nbq{font-size:1.25rem;text-align:center;color:var(--text)}
+.nbq b{color:var(--gold);font-size:1.5rem}
+.nbgrid{display:grid;gap:10px;width:100%;max-width:300px}
+.nbgrid.g2{grid-template-columns:repeat(2,1fr);max-width:240px}
+.nbgrid.g3{grid-template-columns:repeat(3,1fr)}
+.nbcell{aspect-ratio:1;border:3px solid var(--line);border-radius:16px;background:var(--bg);display:grid;place-items:center;padding:8px;box-sizing:border-box}
+.nbcell.lit{background:var(--gold);border-color:var(--gold)}
+.nbcell svg{width:100%;height:100%}
+.nbbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:340px}
+.nbbtns .btn{min-height:56px;font-size:1.2rem}
+.nbbtns .btn:disabled{opacity:.45;cursor:default}
+.ui-large .nbq{font-size:1.5rem}
+.ui-large .nbbtns .btn{min-height:72px;font-size:1.4rem}
+html:has(body[data-game="nback"]){overflow-x:hidden}
+body[data-game="nback"]{overflow-x:hidden}
